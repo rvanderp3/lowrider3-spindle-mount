@@ -37,6 +37,12 @@ timeline feature (`OffsetFace6`) are all present in its `document.json`.
 | volume | 173,494.454 mm³ (= π·11.75²·400 exactly — solid rod) | 173,494.454 mm³ |
 | placement | grounded | grounded |
 
+**Correction (Richard, 2026-12-13):** the design's **Ø23.5 is wrong — the real conduit is
+Ø23.4** (r 11.7). The table above records what the design measures, not what is correct; the
+clean sheet models 23.4. Consistent with the design's own "Brace 23p4" component naming.
+Consequence for tangency: see Clean-sheet notes (22.70 vs the 22.75 the current seat set is
+built to).
+
 **Rail-to-rail:** axis-to-axis distance **116.4999 mm** (≈ 116.50); the line joining the two axes
 is tilted **10.0000° from vertical** (the z axis), and is **exactly perpendicular** to the
 web-face normal (−cos10°, 0, sin10°) — dot product 0.000000. Both rails run parallel to Y with
@@ -102,12 +108,14 @@ the plate's web geometry.
 
 ## Clean-sheet notes
 
-- **Ø23.5 vs Ø23.4 — confirm before locking geometry.** The design models the rails at **Ø23.5**;
-  Richard's brief says **23.4 mm EMT conduit**, and the design already contains a mesh component
-  named **"Brace 23p4"** (two occurrences at the rail ends: x = 125.03, y = −285 and +99.8,
-  z = −157.38) — the 23.4 number exists in the design's own naming. If the real conduit is
-  Ø23.4 (r 11.7), the tangent axis distance becomes 11 + 11.7 = **22.70**, not 22.75: a 0.05 mm
-  shift in every seat. Measure the real tube and pick one number for the clean sheet.
+- **Conduit diameter resolved: Ø23.4 (Richard, 2026-12-13).** The design's Ø23.5 rails are a
+  modeling error. Consequence: the tangent axis distance is 11 + 11.7 = **22.70**, not the
+  **22.75** the current seat set is built to — the eight seats as measured sit 0.05 mm off
+  tangency against a real 23.4 tube. The clean sheet re-derives the rail axis positions for
+  r 11.7 with the same construction (a Y-parallel rail tangent to both tracks forces the
+  recorded 3.75 mm seat offset — offset-line intersection, 2026-12-11); do not reuse the 22.75
+  placements. The reference assembly is left as-is (documented error); correcting it in place
+  would need the seats re-derived with it, not just the diameter.
 - **The model's rails are solid rods** (volume = full cylinder, placeholder material 1.29 g/cm³).
   Real EMT is hollow tube — mass, stiffness and the groove/clamp decision all change with the
   real section.
