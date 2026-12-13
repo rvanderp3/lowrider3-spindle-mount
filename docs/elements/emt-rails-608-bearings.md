@@ -6,7 +6,7 @@
 - **Geometry:** see Measurements below; all values measured live, not from the working log
 - **Measurements:** table below
 - **Role in the design:** the motion system — the plate rides on the bearings, the bearing ODs roll on the rails, the whole carriage translates along Y
-- **Render:** ![EMT rails and 608 bearings on the spindle plate](../../assets/renders/emt-rails-608-bearings.png)
+- **Render:** whole assembly (live app render): ![EMT rails and 608 bearings on the spindle plate](../../assets/renders/emt-rails-608-bearings.png) · top bearing group: ![top bearings on the top rail](../../assets/renders/emt-rails-608-bearings-top.png) · bottom bearing group: ![bottom bearings on the bottom rail](../../assets/renders/emt-rails-608-bearings-bottom.png)
 - **Clean-sheet notes:** see end
 
 ## What was measured
@@ -16,6 +16,14 @@ revision 2032, scene_generation 2032) on 2026-12-13 via `selection.get`, `joint.
 `inspect.measure`, `inspect.clearance`, and a `render.start` job. The design was **dirty/unsaved**
 in the app at measurement time — these numbers describe the live state, which is ahead of the
 on-disk file.
+
+Render provenance: the wide view is a live `render.start` job (scene_generation 2032). The two
+close-ups are headless `solidcraft-cli snapshot --camera` jobs from the on-disk design — the
+live app's render pipeline captures the viewport camera and `render.camera.set` registered no
+override (three param shapes probed), so the close-ups were rendered headlessly instead. The
+on-disk file was first verified to carry the same element geometry as live revision 2032: all
+eight seat translations, the eight `Bearing 608 seat` joints, both rail bodies, and the latest
+timeline feature (`OffsetFace6`) are all present in its `document.json`.
 
 ## The rails
 
