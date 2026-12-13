@@ -1,6 +1,6 @@
 # LowRider 3 — Spindle Mount / Plate
 
-The next revision of the spindle plate for the [LowRider 3](https://vanderlab.github.io/lowrider-3/) CNC will be a **clean-sheet design** in SolidCraft — a fresh parametric model, not an edit of the current assembly. This repo holds the documentation and assets for that revision: design history, documented elements of the reference design, and the renders and exports that back them.
+The next revision of the spindle plate for the LowRider 3 CNC will be a **clean-sheet design** in SolidCraft — a fresh parametric model, not an edit of the current assembly. This repo holds the documentation and assets for that revision: design history, documented elements of the reference design, and the renders and exports that back them.
 
 ## Status
 
