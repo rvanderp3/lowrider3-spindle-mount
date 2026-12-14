@@ -68,8 +68,11 @@ this file says *how the model gets built and checked*.
   `length_along_travel`, `body_height`, `tilt_deg`. Gate: bbox equals declared extents; solid
   closed; parameters and `SeatPlaneRef` present. Angle audit happens numerically at M3 seat
   placement, where the invariant actually binds.
-- **M2 interface** — flange pad + eight-bore grid on it. Gate: hole table reproduces the grid
-  dimensions exactly; register/spigot decision remains open hardware.
+- **M2 interface** *(as built 2026-12-14)* — eight Ø6.35 through-bores cut from the top-face pad
+  (`bore_d`, `grid_dy`=95.352 columns across Y, `grid_dx`=35 rows along X, all parametric);
+  gate PASSED by arithmetic: volume 2,006,730.17 mm³ (= block − 8·π·3.175²·155, Δ 0.01), faces
+  14 = 6 + 8 walls, bbox unchanged, closed. Checkpoint `.bak3`. Exact-position audit rides with
+  M5's hole table; register/pilot stays open hardware.
 - **M3 seats** — bearing bosses per the preservation invariants (skew 22.70, direction quadrants,
   one-radial-rule); stations checked against spindle-body clearance. Gate: numeric audit of seat
   origins/directions against the preservation table; contact check once bearing proxies exist.
@@ -93,6 +96,14 @@ this file says *how the model gets built and checked*.
     wrap is an M4+ idea, never assumed.
 - M1 rebuilt headless against D1 and re-gated: bbox [−60, −55, −155]…[60, 55, 0], closed solid,
   volume 2,046,000 mm³ = 120·110·155 exactly; checkpoint `spindle-mount-v2.sc.bak2`.
+- **D2 (2026-12-14, builder calls, stated):** the eight-bore interface grid is centred on the
+  block origin on both axes (symmetric carriage start; margins 7.5 along travel, 7.324 across
+  width — both above C6's 5). The bores are cut **through** as placeholders: the bolt/nut
+  termination scheme (tapped plate vs contained-nut insets vs through-bolts) is an M5 decision
+  under C3–C6 gates, not smuggled in early. Gate substitution, also stated: M2 verified by
+  arithmetic (volume to 0.01 mm³, face count 6+8, bbox, closed) because the kernel hole table
+  needs the file opened in-app or a headless exec path; the exact-position audit moves to M5
+  with the hole table.
 
 ## OPEN
 
