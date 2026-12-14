@@ -13,6 +13,7 @@ The current design is `lr3-spindle-plate-assembly` (SolidCraft, local file `proj
 ## Repo map
 
 - `docs/design-history.md` — history and measurements of the reference design
+- `docs/constraints/` — living register of clean-sheet design constraints (`spindle-plate.md`)
 - `docs/elements/` — one doc per documented element of the reference design (see its [README](docs/elements/README.md) for the workflow and template)
 - `docs/superpowers/` — design specs (`specs/`) and implementation plans (`plans/`)
 - `assets/renders/` — renders and screenshots of documented elements
