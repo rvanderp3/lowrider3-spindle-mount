@@ -154,11 +154,27 @@ take-up acts along it. Two consequences recorded:
 - The same face is the one the carriage leading edge meets at travel **+71.83** (Tensioner
   recess intent above): the recess must let the mount pass this face — belt included — while
   leaving the attachment accessible for belt setup.
-- The tensioning actuation (screw, spring, which member is fixed during adjustment) is not
-  encoded in the mesh placeholder; deferred to the real hardware and the clean sheet.
+**Anchor end & actuation (selection 2026-12-13, on XZ Plate Right):** four line edges form a
+closed rectangular outline **2.85 × 11.0 mm** in the plate's inner-face region (edges at
+y ≈ −285.51…−285.53, centred ≈ (−29.6, −285.5, −44.4)); the belt is **pulled through this slot
+and clamped** — the fixed anchor end of the run. (The mouth sits ≈ 0.5 mm inside the plate's
+inner bbox face — mesh faceting or a recessed mouth; exact mouth face deferred.)
 
-Loop order, now fully anchored: stepper → idler bosses (drive mount) → run along the mount
-back → belt attachment at the tensioner front face → back to the drive end via the pulleys.
+Actuation, as stated by Richard 2026-12-13 (supersedes the earlier deferral):
+
+- The modeled tensioner position is **as far left as it can go** — an adjustment extreme, not
+  the working midpoint.
+- In practice the tensioner is **offset from the XZ plate and held with an M5 cap head bolt**;
+  **tightening the bolt pulls the tensioner, and that is what tensions the belt**.
+- Consequence for the clean sheet: model the tensioner across its adjustment range, not at the
+  modeled extreme; check belt path, sweep clearances and the mount-back channel at both range
+  ends; keep the M5 bolt head (Ø8.5 × 5.0 envelope, fourth M5 head in this mechanism) reachable
+  for setup. M5 is now the consistent fastener class: brace bores, tensioner hold-down.
+
+Loop ends, fully anchored: **clamp end** = XZ Plate Right belt slot (2.85 × 11.0); **take-up
+end** = belt attachment rect on the tensioner front face (2.20 × 11.95), displaced by the M5
+bolt pull; the run itself: stepper → idler bosses (drive mount) → along the mount back → through
+the pulleys.
 
 ## Role in the design
 
