@@ -79,6 +79,39 @@ Caveats: bbox-level arithmetic, not swept-solid clearance; recess profile and de
 the real tensioner geometry (its protrusion toward −y and mounting plane are unknown from the
 mesh placeholder).
 
+## Brace bores & M5 cap-head clearance (selection 2026-12-13)
+
+Richard selected four mesh vertices on the circumference of a bore in the **far brace**
+(occurrence path [36], body `Brace 23p4`) and stated: **an M5 cap head bolt runs through the
+bore**, so **there must be clearance between those cap heads and the back of the spindle
+mount**. He also stated: **there are two such bores per brace** (the near brace carries the
+same pair — both occurrences share one mesh body).
+
+Measured / derived:
+
+- The four selected vertices sit on the far brace at region centroid ≈ (−25.96, +107.51,
+  −89.08), point-cloud extent ≤ 5.20 mm — consistent with an M5-class bore (clearance Ø5.5 or
+  tap Ø4.2 class) with its head seat around it.
+- A circumscribed-circle solve over the four vertices is ill-conditioned at this spacing and
+  mesh precision (radial scatter ±0.11 mm about the centroid suggests chamfer/countersink rings
+  or coarse tessellation rather than one clean bore wall). Exact bore diameter and mouth faces
+  are deferred to the clean sheet (model from the real brace drawing, or re-select a cleaner
+  edge set); do not infer them from these four points.
+- Bolt/head envelope, ISO 4762 M5 socket head cap screw: **head Ø8.5 × 5.0 high** (+ Ø10 × 1.0
+  washer if fitted). Two heads per brace ⇒ two protruding envelopes per brace position.
+- Which side the heads sit on is given: the side facing the spindle mount back (that is the
+  clearance requirement). Head tops protrude into the carriage's swept envelope — the brace
+  bands lie inside that swept y-band (see Position relative to the glide system).
+- Context distance at the current pose: plate ↔ either brace = **107.32 / 107.31 mm**
+  (`inspect.clearance`, zero overlaps). All of the clearance action therefore happens *during
+  travel*, when the carriage passes over a brace — exactly the case a static check misses.
+
+Constraint for the clean sheet: across the full travel range, every cap-head envelope (two per
+brace, plus washers if used) clears the spindle mount back by ≥ the chosen margin; verify with
+the swept-solid test already required for the placeholders, once the brace cradles and the
+tensioner recess exist. Bore count/position per brace: two, symmetric as modeled — record their
+axes when the clean sheet models the braces parametrically.
+
 ## Role in the design
 
 This is the machine-side interface record: the fixed hardware the moving spindle mount lives
@@ -89,7 +122,8 @@ tensioner — is bounded by these placements, which is why Richard calls them cr
 
 - **Model the braces parametrically, plural.** The two in the file are end placeholders; a real
   build has several along the conduit run. Count and spacing come from the real build — record
-  them when known. Cradle geometry derives from the Ø23.4 tube (see
+  them when known. Each brace carries **two M5 cap-head bores**; their head envelopes are part
+  of the swept-clearance problem (see Brace bores & M5 cap-head clearance). Cradle geometry derives from the Ø23.4 tube (see
   [emt-rails-608-bearings](emt-rails-608-bearings.md)) **and** the carriage swept solid at once.
 - **Verify clearance with a true sweep test**, mesh-vs-swept-solid, not bbox reasoning: the
   carriage sweep overlaps all four placeholder bboxes today; the clean sheet must show either
