@@ -64,3 +64,35 @@ the 10 degree tilt so that the spindle is perpendicular to the XY plane"
 **Consequences:** the height chain splits into two attitudes (seat side tilted 10°, pad side
 vertical) — every height dimension must say which side it measures from; C1's 110 width is
 unaffected (Y-side in both readings); swept-solid test object list unchanged.
+
+## C3 — No bore or nut inset may interfere with the belt or with any other bore / nut inset
+
+**Statement (Richard, 2026-12-13, verbatim):** "no bore hole or nut inset may interfere with
+the belt or any other bore or nut inset"
+
+**Scope:** every cut feature on the spindle plate in the clean sheet — slanted bores,
+cross-bores, interface-related bores, hex nut insets and any successor inset geometry. The
+prohibited pairs close symmetrically: bore ↔ belt, bore ↔ bore, bore ↔ inset, inset ↔ inset.
+
+**Definitions adopted (interpretation — correct me if wrong):**
+
+- *Interfere* = unintended breakout, merge, or wall breach between two cut solids (one cut
+  breaking into another's void where material was meant to separate them), or a cut breaching
+  the belt's swept envelope (run + channel/guard across travel, including both tensioner
+  range ends).
+- **Intentional concentric function is not interference:** a bolt bore with its hex nut inset
+  coaxial around it (the reference design's cross-hole + inset pattern: pocket floor exactly
+  hex-minus-bore ring) stays legal by definition — the nut seats against the inset floor while
+  the bolt passes the bore. Re-adjudicate only if a specific pair looks otherwise.
+- **Functional topology changes need declaring:** the reference log records oblique re-open cuts
+  joining formerly-blind bores (NutPullThrough family) and pad layers thinning bore walls — the
+  exact failure family this rule guards against (strangled bores). In the clean sheet, any join
+  or wall change of that kind must be a named, deliberate feature, never a side effect.
+
+**Verification plan:** once modelled, run pairwise boolean-intersection volumes between every
+bore/inset tool solid and every other tool solid plus the belt envelope: zero except declared
+intentional pairs. Until modelled, this stands as a design rule checked at review.
+
+**Context:** the reference design's own caveats are the precedent — deeper pads strangled
+bores at their new outer face, reopen planes sat fixed for one pad depth. C3 makes that class
+of accident structurally impossible instead of documented-and-forgotten.
