@@ -129,3 +129,6 @@ the plate's web geometry.
   one changes the plate's web.
 - The groove decision (mill a Ø-seat along the rail path vs leave the tube proud) is still open
   from 2026-12-11 and now interacts with the 23.4/23.5 question.
+- Brace support and the machine-side hardware are documented separately: see
+  [reference-hardware-and-braces](reference-hardware-and-braces.md) — the spindle mount travels
+  over the braces, and the rail ends are datums against the XZ plates.
