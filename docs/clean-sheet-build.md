@@ -16,6 +16,9 @@ this file says *how the model gets built and checked*.
 - **Ruling (deviation from the kickoff proposal, stated here):** builds run headless, not live in
   the app window. The live document (`cnc/spindle mount.sc`) carries the owner's unsaved edits and
   bridged writes risk entangling with them; the new file opens in-app on demand for watching.
+  Observed 2026-12-14: when the owner holds `spindle-mount-v2.sc` open in the app during a
+  headless rebuild, the save lands on disk but the open window keeps showing the older revision —
+  reopen (or reload) the file after any milestone rerun.
 - **Neither existing design file is ever written by this build** — the assembly stays reference,
   `cnc/spindle mount.sc` stays origin.
 
@@ -51,7 +54,9 @@ this file says *how the model gets built and checked*.
 | spindle envelope ref | 116.48 × 110.00 × 233.00 (cnc-frame axes) | spindle-model-interface doc |
 | switch pattern ref | 2 × Ø2.7 @ 9.50 + Ø10 window (non-coplanar, flagged) | limit-switch mounting pattern note |
 | tensioner refs | Ø3.2 / M3 striker; attach rect 2.20 × 11.95; anchor slot 2.85 × 11.0 | belt-loop notes |
-| PROVISIONAL | `length_along_travel` (M1: 155 reference footprint), body height `H` | M3 stations / M2-M3 stack fix these |
+| `length_along_travel` | 120 (chosen, D1) | station re-fit bounds M3 |
+| `body_height` | 155 (chosen, D1) | M2/M3 stack work may refine upward only via declared change |
+| PROVISIONAL | bearing station offsets within 120 (reference ±61/±22 no longer fit) | M3 fixes |
 
 ## Milestones & gates
 
@@ -76,9 +81,20 @@ this file says *how the model gets built and checked*.
   swept solid over full travel incl. both tensioner range ends; per-object minimum clearances
   reported.
 
+## Decision log
+
+- **D1 (2026-12-14): M1 extents = reading A — travel 120 × height 155.** Chosen by Richard from
+  a to-scale A/B schematic comparison (plan + side views, both readings drawn at one scale).
+  Accepted consequences, recorded rather than re-litigated:
+  - Outer bearing stations at ±61 no longer fit inside a 120 body: **M3 must re-fit the station
+    offsets** (|station| + boss radius ≤ 60; ±48 leaves 1 mm end clearance pre-boss-sizing).
+  - Interface-grid row margins shrink to 7.5 mm along travel — above C6's 5, legal.
+  - The vertical spindle stack (~233) hangs below the 155 body unwrapped: accepted; any cowl or
+    wrap is an M4+ idea, never assumed.
+- M1 rebuilt headless against D1 and re-gated: bbox [−60, −55, −155]…[60, 55, 0], closed solid,
+  volume 2,046,000 mm³ = 120·110·155 exactly; checkpoint `spindle-mount-v2.sc.bak2`.
+
 ## OPEN
 
-**F1 — width-across mapping.** Does the flange's 110 side run *across* travel (X, recommended:
-"width" reads as the traverse dimension and matches C1's wording) or *along* travel (Y)? Only the
-skeleton block's X-vs-Y extents swap; every other declaration stands either way. The answer fires
-M1.
+Nothing blocking M1→M2. Queue of open hardware/design decisions stays in the constraint register
+(register/pilot fit; switch size variance 2.5 vs 2.7; tensioner actuation member).
