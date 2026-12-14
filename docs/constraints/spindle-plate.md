@@ -28,9 +28,9 @@ Derivation: rectangle with W + H = 516.0 / 2 = 258.0 and W·H = area + 8 bore ar
 integer pair {148.0, 110.0}. Cross-check: 110.0 equals the body bbox y-extent exactly
 (y −140.50…−30.50), so the 110 side is the flange's Y dimension; the 148 side lies along Z.
 
-**Open (orientation):** which in-plane flange dimension becomes the plate *width* — the 110
-(Y-side) or the 148 (Z-side) — depends on the mounting orientation the clean sheet picks. Both
-are recorded; confirm at first layout before cutting anything.
+**Orientation resolved (Richard, 2026-12-13): the Y side is the width, Z is the height.**
+So **C1 numbers: plate width = 110.0 mm** (flange Y dimension); the 148.0 (Z-side) flange
+dimension is the height reference, not the width.
 
 **Consequences noted now:** plate width keys the web/pad lateral geometry; the transverse
 bearing-to-conduit preservation rules (rails doc) stay independent of width; the accumulated
