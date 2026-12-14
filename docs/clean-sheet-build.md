@@ -19,17 +19,23 @@ this file says *how the model gets built and checked*.
 - **Neither existing design file is ever written by this build** — the assembly stays reference,
   `cnc/spindle mount.sc` stays origin.
 
-## Frame declaration (pending F1 confirmation)
+## Frame declaration (confirmed 2026-12-14, F1 closed)
 
-- **Y = travel axis** (conduits and the bearing preservation y-stations key off it).
+- **X = travel axis**, parallel to the EMT conduits (Richard, 2026-12-14: "it travels along the
+  parallel to the EMT, which I believe is X"). The preservation table's station offsets carry
+  over unchanged as *distances*; only the axis letter moves (was Y in the reference frame).
 - **Z = vertical**; spindle axis ∥ Z (C2: perpendicular to XY); the **spindle-flange mating pad
   is the horizontal top face**, parallel to XY.
-- **X = width across travel**, carrying C1's 110 — pending F1 (which flange side runs across vs
-  along travel).
-- The seat/web interface keeps the 10° family: the **wedge tilt is about Y** between pad plane
-  and seat plane (C2 compensation wedge).
-- Origin: travel-mid at y = 0 (preservation stations are mid-relative ±61 / ±22); pad face at
-  z = 0 with the body hanging below (negative z) until M3 fixes the real stack depth.
+- **Y = width across travel**, carrying C1's 110. F1 closed by arithmetic, not preference: the
+  interface grid's four-row span (3 × 35.000 = 105.0) fits the flange's 148 side with 21.5 mm
+  margins but leaves (110 − 105)/2 = **2.5 mm across the 110 width — under C6's 5 mm minimum
+  wall**. Therefore rows run along X (travel) on the 148 side; columns (95.352) run across Y on
+  the 110 side with 7.32 mm margins. Both above C6; the opposite mapping is illegal.
+- The seat/web interface keeps the 10° family: the **wedge tilt is about X** (travel axis) —
+  rotation about travel takes the seat-plane normal 10° off horizontal-across, mirroring the
+  reference geometry under the relabelled frame.
+- Origin: travel-mid at x = 0, width-centred at y = 0; pad face at z = 0 with the body hanging
+  below (negative z) until M3 fixes the real stack depth.
 
 ## Locked parameter register
 
@@ -49,9 +55,14 @@ this file says *how the model gets built and checked*.
 
 ## Milestones & gates
 
-- **M1 skeleton** — box(`width_across` × `length_along_travel` × `H`) minus one wedge cut fixing
-  the 10° attitude about Y. Gate: bbox equals declared extents; face-angle audit (pad face normal
-  ∥ Z; seat-plane normal 10° off Z within the XZ plane); parameters present in the design.
+- **M1 skeleton** *(as built 2026-12-14, amended from "box minus wedge cut": the wedge material
+  cut defers to M3, when seat solids exist to justify its offsets; M1 declares the attitude via a
+  named reference plane instead)* — box(`length_along_travel` × `width_across` × `body_height`)
+  centred on the declared origin, pad top at z = 0; named construction plane `SeatPlaneRef`
+  carrying the 10° seat attitude (normal (0, −cos10°, sin10°)); parameters `width_across`,
+  `length_along_travel`, `body_height`, `tilt_deg`. Gate: bbox equals declared extents; solid
+  closed; parameters and `SeatPlaneRef` present. Angle audit happens numerically at M3 seat
+  placement, where the invariant actually binds.
 - **M2 interface** — flange pad + eight-bore grid on it. Gate: hole table reproduces the grid
   dimensions exactly; register/spigot decision remains open hardware.
 - **M3 seats** — bearing bosses per the preservation invariants (skew 22.70, direction quadrants,
