@@ -53,8 +53,9 @@ recorded so the clean sheet doesn't lose it; likely strap/motor features. Confir
   bearings cannot sit closer than the spindle body between them.
 - The swept-solid tests accumulate objects: brace cap heads, belt run/channel, limit switch at
   the tensioner, and now the spindle envelope itself. One test, all four.
-- Fastener classes now in play: **M3** (limit-switch striker), **M5** (brace bores, tensioner
-  hold-down), **¼″/6.35** (this flange). Standardise deliberately in the clean sheet.
+- Fastener classes are **hardware-dictated and serve distinct purposes — do not consolidate**
+  (Richard, 2026-12-13): **M3** limit-switch striker screw; **M5** brace bores + tensioner
+  hold-down; **¼″ (6.35)** spindle-flange interface bores. The clean sheet inherits all three.
 - Flange face OD, flatness and any register step are not resolved by the hole table; capture
   them when the flange is modelled parametrically from the real spindle drawing.
 

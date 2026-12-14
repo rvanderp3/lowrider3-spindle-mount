@@ -169,7 +169,9 @@ Actuation, as stated by Richard 2026-12-13 (supersedes the earlier deferral):
 - Consequence for the clean sheet: model the tensioner across its adjustment range, not at the
   modeled extreme; check belt path, sweep clearances and the mount-back channel at both range
   ends; keep the M5 bolt head (Ø8.5 × 5.0 envelope, fourth M5 head in this mechanism) reachable
-  for setup. M5 is now the consistent fastener class: brace bores, tensioner hold-down.
+  for setup. Fastener classes here are hardware-dictated with distinct purposes — M5 brace
+  bores + hold-down, M3 switch striker, ¼″ spindle flange (see
+  [spindle-model-interface](spindle-model-interface.md)) — and are not consolidated.
 
 Loop ends, fully anchored: **clamp end** = XZ Plate Right belt slot (2.85 × 11.0); **take-up
 end** = belt attachment rect on the tensioner front face (2.20 × 11.95), displaced by the M5
