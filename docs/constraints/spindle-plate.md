@@ -153,3 +153,35 @@ spotface or boss so the pocket mouth plane stands perpendicular to the bore.
 **Verification plan:** per inset, measure pocket-axis-vs-bore-axis angle (must be 0 within
 tolerance) and mouth/floor plane normals against the bore axis; then C4's boolean check runs on
 a guaranteed-aligned pair.
+
+## C6 — Minimum material: 5 mm walls, and 5 mm under every nut inset
+
+**Statement (Richard, 2026-12-13, verbatim):** "the minimum body thickness between a inside
+face nut inset and the opposing face on the outside of the body is 5mm. additionally, the minimum
+body thickness at any point on spindle mount is 5mm"
+
+**(a) Inset-floor rule.** Material between the nut inset's pocket floor (the seating face, on
+the inside) and the opposing outside face of the body, measured **along the bolt axis** (consistent
+with C5's square cut), ≥ **5.0 mm**. Consequence: usable stock along each bolt axis must be
+≥ nut height + 5.0 for every fastener class in play (M3, M5, ¼″) — an arithmetic gate that runs
+*before* C4's containment check can ever pass.
+
+**(b) Global minimum wall.** The thinnest cross-section anywhere on the spindle mount ≥ **5.0 mm**
+— webs, pad edges, wedge tips, and the ligaments left between cut features included. Ligaments
+between distinct cuts must be ≥ 5.0 **and** non-intersecting: C3 forbids merges, C6(b) forbids
+knife edges between surviving features.
+
+**Interpretations flagged:** (a) measures along the bolt axis normal to the pocket floor,
+against the next outside face on that axis; (b) applies to the final mounted geometry, wedge
+region included.
+
+**Interactions logged now:**
+
+- **C6(a) × C4:** containment needs pocket depth ≥ nut height; C6(a) caps depth at
+  (face separation − 5.0). Feasible band = [nut height, separation − 5.0]; if the band is empty,
+  add a boss or reroute the fastener — never shrink the wall.
+- **C6(b) × C3:** ligaments ≥ 5.0 and disjoint — two independent gates, both checked.
+
+**Verification plan:** after modelling, kernel thickness analysis (`inspect.thickness`) reports
+global minima against 5.0; per-inset floor-to-opposite-face distances tabulate beside C4's
+proudness report. Any reading under 5.0 is a stop-and-fix item, not a footnote.
