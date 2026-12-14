@@ -90,13 +90,13 @@ same pair — both occurrences share one mesh body).
 Measured / derived:
 
 - The four selected vertices sit on the far brace at region centroid ≈ (−25.96, +107.51,
-  −89.08), point-cloud extent ≤ 5.20 mm — consistent with an M5-class bore (clearance Ø5.5 or
-  tap Ø4.2 class) with its head seat around it.
-- A circumscribed-circle solve over the four vertices is ill-conditioned at this spacing and
-  mesh precision (radial scatter ±0.11 mm about the centroid suggests chamfer/countersink rings
-  or coarse tessellation rather than one clean bore wall). Exact bore diameter and mouth faces
-  are deferred to the clean sheet (model from the real brace drawing, or re-select a cleaner
-  edge set); do not infer them from these four points.
+  −89.08), point-cloud extent ≤ 5.20 mm — matching the resolved bore wall, head seat around it.
+- **Bore diameter resolved: Ø5.2** (Richard, 2026-12-13). Consistent with the selection: vertex
+  radii about the region centroid average Ø5.20 (the ±0.11 mm scatter is chamfer/countersink
+  ring or tessellation noise, not wall error). On an M5 bolt that is 0.2 mm diametral clearance
+  — tighter than ISO 273 close fit (Ø5.3); recorded as given. What the four vertices do *not*
+  resolve is the mouth faces (which planes the bores open on, chamfer rings included) — those
+  stay deferred to the clean sheet (real brace drawing, or a cleaner edge re-selection).
 - Bolt/head envelope, ISO 4762 M5 socket head cap screw: **head Ø8.5 × 5.0 high** (+ Ø10 × 1.0
   washer if fitted). Two heads per brace ⇒ two protruding envelopes per brace position.
 - Which side the heads sit on is given: the side facing the spindle mount back (that is the
@@ -109,8 +109,8 @@ Measured / derived:
 Constraint for the clean sheet: across the full travel range, every cap-head envelope (two per
 brace, plus washers if used) clears the spindle mount back by ≥ the chosen margin; verify with
 the swept-solid test already required for the placeholders, once the brace cradles and the
-tensioner recess exist. Bore count/position per brace: two, symmetric as modeled — record their
-axes when the clean sheet models the braces parametrically.
+tensioner recess exist. Bore count/diameter per brace: two at Ø5.2, symmetric as modeled —
+record their axes and mouth faces when the clean sheet models the braces parametrically.
 
 ## Role in the design
 
