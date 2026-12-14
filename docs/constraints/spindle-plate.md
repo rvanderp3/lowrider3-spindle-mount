@@ -96,3 +96,32 @@ intentional pairs. Until modelled, this stands as a design rule checked at revie
 **Context:** the reference design's own caveats are the precedent — deeper pads strangled
 bores at their new outer face, reopen planes sat fixed for one pad depth. C3 makes that class
 of accident structurally impossible instead of documented-and-forgotten.
+
+## C4 — Every nut fully contained within the spindle mount body
+
+**Statement (Richard, 2026-12-13, verbatim):** "all nuts shall be inset to be fully contained
+within the body of the spindle mount"
+
+**Meaning adopted (interpretation — correct me if wrong):** for every nut in the spindle mount
+assembly — structural nuts **and** spindle-interface fastener nuts, unless explicitly excluded —
+the nut solid lies entirely inside the body's outer envelope: pocket depth ≥ nut height at
+every azimuth, no proud nut above any face. On tilted faces this is stricter than the reference
+behavior: its hex insets tapered ~5.1–5.9 mm against a 6 mm reference depth on slanted mouths,
+leaving part of the nut proud at the shallow azimuth plus a ~0.1 mm face sliver — under C4 that
+residual class is forbidden; containment is checked at worst-case azimuth, not at the mouth
+plane.
+
+**Interactions logged now:**
+
+- **Against C3:** inset depth is bounded by the nearest feature on the pocket's far side — a nut
+  deep enough to contain may breach a bore or another inset, which C3 forbids. Where the two
+  collide, the geometry moves (boss added, angle changed), not the rule pair.
+- **Against C2:** the plate wedge means "within the body" must be evaluated in the final
+  mounted orientation, not in the seat-side local frame.
+- **Sweep/test list:** contained nuts remove proud-hardware objects from the swept envelope;
+  the sweep test still carries cap heads, belt, switch, spindle envelope — those are bolted or
+  moving hardware, not inset nuts.
+
+**Verification plan:** per nut, place the real hardware solid coaxial in its pocket and check
+`nut − body = ∅` (kernel boolean); report worst-azimuth proudness per inset alongside. Pairs
+check folds into C3's pairwise intersection run.
