@@ -203,6 +203,28 @@ Consequences recorded:
 - Sweep test: the switch envelope joins the brace cap heads as another object inside the
   carriage's swept band at the tensioner end.
 
+**Limit-switch mounting pattern (selection 2026-12-13):** three sketch circles of Sketch6
+(id 73; the Extrude4 lineage that cuts the two small ones −6.50 mm into the plate pocket wall):
+
+| circle | dia | center (x, y, z) |
+|---|---|---|
+| c1 | 2.7 | (−41.790, −14.800, −60.444) |
+| c2 | 2.7 | (−42.618, −14.800, −69.908) |
+| c3 | 10.0 | (−42.204, −21.576, −65.176) |
+
+All axes (0.99619, 0, −0.08716) — 5.0° off +X toward −Z. c1–c2 spacing **9.50**; c3 sits at
+their x/z midpoint but **6.78 mm away in y** — not coplanar with the screw pair: read as an
+access/actuator window at a different depth than the screw holes, consistent with a switch body
+behind the screw face and its actuator crossing the window. Confirm against the chosen switch.
+
+**Stated purpose (Richard): these bores mount the limit switch.** Note the size variance he
+carries: his message says **2.5 mm bores**; the model measures **Ø2.7** (and a Ø10 window).
+Recorded both; which governs is open until the switch hardware is picked (2.5 is the M3 tapping
+drill; 2.7 sits between tapping and clearance).
+
+This pattern is distinct from the tensioner's Ø3.2 / M3 striker bore above — two switch-related
+feature families, both recorded; do not merge them when modeling.
+
 ## Role in the design
 
 This is the machine-side interface record: the fixed hardware the moving spindle mount lives
