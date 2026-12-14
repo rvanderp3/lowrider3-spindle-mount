@@ -125,3 +125,31 @@ plane.
 **Verification plan:** per nut, place the real hardware solid coaxial in its pocket and check
 `nut − body = ∅` (kernel boolean); report worst-azimuth proudness per inset alongside. Pairs
 check folds into C3's pairwise intersection run.
+
+## C5 — Nut insets perpendicular to their bolt bore
+
+**Statement (Richard, 2026-12-13, verbatim):** "additionally, the nut inset should be
+perpendicular to the bolt bore"
+
+**Meaning adopted (interpretation — correct me if wrong):** each nut inset is cut square to its
+bolt bore: hex-prism axis parallel to and concentric with the bore axis; pocket mouth and floor
+planes perpendicular to the bore axis. No slanted or face-following pockets. Where a bore exits
+an inclined or curved surface (including the reference's spline-deformed walls), the exit gets a
+spotface or boss so the pocket mouth plane stands perpendicular to the bore.
+
+**Why it holds the register together:**
+
+- **Makes C4 decidable:** a skewed pocket puts the nut (which sits along the *bolt* axis) off
+  the pocket axis, reintroducing azimuth-dependent proudness no depth rule can catch. With C5,
+  containment collapses to `depth ≥ nut height`, checked once per inset.
+- **Formalises C3's coaxial clause:** C3 declares bolt-bore-with-coaxial-inset legal; C5 makes
+  coaxial-and-square mandatory rather than incidental.
+- **Frame note under C2:** "perpendicular" is local to each bolt axis, not global — a seat boss
+  on the 10°-tilted web carries a pocket normal to *its* bore, not to the mounted orientation.
+- **Reference precedent retired:** the old build moved sketch planes to mouth extremes on tilted
+  faces and recorded tapered depths (~5.1–5.9 mm vs 6) plus a ~0.1 mm sliver — the face-following
+  approach C5 replaces with spotfacing.
+
+**Verification plan:** per inset, measure pocket-axis-vs-bore-axis angle (must be 0 within
+tolerance) and mouth/floor plane normals against the bore axis; then C4's boolean check runs on
+a guaranteed-aligned pair.
