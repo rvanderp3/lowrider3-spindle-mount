@@ -70,7 +70,9 @@ exactly 3.5000 mm (= half the width) from the seat origin along the bearing axis
 **Positions relative to each other:**
 
 - **Y stations:** −146, −107, −63, −24 — i.e. y = −85 ∓ 61 and −85 ∓ 22: symmetric about the
-  plate mid-plane y = −85; gaps between stations 39 / 44 / 39 mm.
+  plate mid-plane y = −85; gaps between stations 39 / 44 / 39 mm. Along-conduit positions are
+  **not critical** and will change with spindle size (Richard, 2026-12-13) — recorded here as
+  the current design's values, not as a preservation item.
 - **Axis families:** four bearings on +35° axes (608:1, 2, 6, 7), four on −55° axes
   (608:3, 4, 5, 8) — the plate's two slanted Ø8.2 bore families. The families **swap between the
   two rails**: outer stations (−146, −24) carry +35° on the top rail and −55° on the bottom;
@@ -104,6 +106,9 @@ Recorded at Richard's instruction 2026-12-13: these positions must survive into 
 sheet. Expressed relative to each conduit axis so they stay valid when the modeled Ø23.5 is
 corrected to the real Ø23.4 conduit.
 
+The y column records the current design only — along-conduit positions are outside the
+preservation set (rule below).
+
 | bearing | conduit | y (offset from mid −85) | axis family | skew axis-dist now | radial dist | unit dir, conduit axis → center (x, z) |
 |---|---|---|---|---|---|---|
 | 608:1 | top | −146 (−61) | +35° | 22.7500 | 23.0570 | (−0.69917, +0.71496) |
@@ -122,14 +127,20 @@ Observations that make the set compressible:
 - The direction vectors take only three distinct values across the four station/rail groups;
   families follow the plate's bore families (outer-top & inner-bottom at +35°, the rest −55°).
 
-**Preservation rule for the clean sheet:** keep the y-stations (mid ∓61 / ∓22), the axis family
-per station/rail, and each group's direction quadrant unchanged. Rescale the invariant: skew
-axis distance = r_bearing + r_conduit = 11 + **11.7** = **22.70** for the Ø23.4 conduit (was
-22.75 at Ø23.5). Re-derive the center placements along each seat's common-perpendicular
-direction — do **not** copy the world coordinates above; they belong to the Ø23.5 model and will
-shift ≈0.05 mm inward per side once corrected. That shift is expected geometry, not drift.
-Verify the rebuilt seating with the kernel contact/clearance check (model-diameter contact read
-0.0039–0.0040 mm, zero overlaps).
+**Preservation rule for the clean sheet** (as refined by Richard, 2026-12-13):
+
+- *Preserve — transverse seating:* skew axis distance = r_bearing + r_conduit = 11 + **11.7** =
+  **22.70** for the Ø23.4 conduit (was 22.75 at Ø23.5); each group's direction quadrant;
+  identical radial offset across all seats (one construction rule). Axis family per station/
+rail is re-derived with the plate web, since the bores cut through it.
+- *Free — along-conduit positions:* y-stations and their gaps (now mid ∓61 / ∓22, gaps 39/44/39)
+  are **not critical** and scale with the chosen spindle size. The table's y column and the
+  symmetry statement above describe the current spindle envelope only.
+- Re-derive the center placements along each seat's common-perpendicular direction — do **not**
+  copy the world coordinates above; they belong to the Ø23.5 model and will shift ≈0.05 mm
+  inward per side once corrected. That shift is expected geometry, not drift. Verify the rebuilt
+  seating with the kernel contact/clearance check (model-diameter contact read 0.0039–0.0040 mm,
+  zero overlaps), and re-check station spacing against the new spindle envelope when known.
 
 ## Role in the design
 
