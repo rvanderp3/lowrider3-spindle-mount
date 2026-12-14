@@ -98,6 +98,39 @@ exactly 3.5000 mm (= half the width) from the seat origin along the bearing axis
   the ±13.435 set is symmetric about the plane through the top rail axis perpendicular to the
   web normal. Two boss families on the two web faces, as expected.
 
+## Bearing positions relative to the conduits — preserve in next design
+
+Recorded at Richard's instruction 2026-12-13: these positions must survive into the clean
+sheet. Expressed relative to each conduit axis so they stay valid when the modeled Ø23.5 is
+corrected to the real Ø23.4 conduit.
+
+| bearing | conduit | y (offset from mid −85) | axis family | skew axis-dist now | radial dist | unit dir, conduit axis → center (x, z) |
+|---|---|---|---|---|---|---|
+| 608:1 | top | −146 (−61) | +35° | 22.7500 | 23.0570 | (−0.69917, +0.71496) |
+| 608:2 | top | −24 (+61) | +35° | 22.7500 | 23.0570 | (−0.69917, +0.71496) |
+| 608:3 | top | −63 (+22) | −55° | 22.7500 | 23.0570 | (+0.71496, +0.69917) |
+| 608:4 | top | −107 (−22) | −55° | 22.7500 | 23.0570 | (+0.71496, +0.69917) |
+| 608:5 | bottom | −146 (−61) | −55° | 22.7501 | 23.0571 | (−0.71496, −0.69917) |
+| 608:6 | bottom | −107 (−22) | +35° | 22.7501 | 23.0571 | (+0.43271, −0.90153) |
+| 608:7 | bottom | −63 (+22) | +35° | 22.7501 | 23.0571 | (+0.43271, −0.90153) |
+| 608:8 | bottom | −24 (+61) | −55° | 22.7501 | 23.0571 | (−0.71496, −0.69917) |
+
+Observations that make the set compressible:
+
+- **One construction rule:** all eight radial distances are identical (23.057 mm), and all eight
+  skew distances equal 11 + 11.75 — every seat is derived the same way from its conduit axis.
+- The direction vectors take only three distinct values across the four station/rail groups;
+  families follow the plate's bore families (outer-top & inner-bottom at +35°, the rest −55°).
+
+**Preservation rule for the clean sheet:** keep the y-stations (mid ∓61 / ∓22), the axis family
+per station/rail, and each group's direction quadrant unchanged. Rescale the invariant: skew
+axis distance = r_bearing + r_conduit = 11 + **11.7** = **22.70** for the Ø23.4 conduit (was
+22.75 at Ø23.5). Re-derive the center placements along each seat's common-perpendicular
+direction — do **not** copy the world coordinates above; they belong to the Ø23.5 model and will
+shift ≈0.05 mm inward per side once corrected. That shift is expected geometry, not drift.
+Verify the rebuilt seating with the kernel contact/clearance check (model-diameter contact read
+0.0039–0.0040 mm, zero overlaps).
+
 ## Role in the design
 
 The rails are grounded (fixed to the machine side); the plate + spindle carriage hangs on the
@@ -122,6 +155,8 @@ the plate's web geometry.
 - **Tangency is exact by construction** (22.75 = 11 + 11.75). Keep the rail-axis placement
   parametric: a Y-parallel rail tangent to both bearing tracks was proven to force the recorded
   3.75 mm seat offset (offset-line intersection, 2026-12-11) — re-derive, don't hard-code.
+  Bearing-vs-conduit positions to preserve: see the preservation table in "Bearing positions
+  relative to the conduits" above.
 - **The 10° is a defining dimension** of this mechanism (three exact directions above). Carry it
   into the clean sheet as a parameter, and keep the spindle's 10°-to-xy attitude tied to it.
 - **Carry the seat set as a set:** two slanted bore families (±35/55°), four y-stations symmetric
