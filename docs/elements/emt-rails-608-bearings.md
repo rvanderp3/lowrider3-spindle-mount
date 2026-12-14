@@ -135,7 +135,8 @@ Observations that make the set compressible:
 rail is re-derived with the plate web, since the bores cut through it.
 - *Free — along-conduit positions:* y-stations and their gaps (now mid ∓61 / ∓22, gaps 39/44/39)
   are **not critical** and scale with the chosen spindle size. The table's y column and the
-  symmetry statement above describe the current spindle envelope only.
+  symmetry statement above describe the current spindle envelope only; the spindle candidate is
+  now recorded in [spindle-model-interface](spindle-model-interface.md).
 - Re-derive the center placements along each seat's common-perpendicular direction — do **not**
   copy the world coordinates above; they belong to the Ø23.5 model and will shift ≈0.05 mm
   inward per side once corrected. That shift is expected geometry, not drift. Verify the rebuilt
