@@ -112,6 +112,39 @@ the swept-solid test already required for the placeholders, once the brace cradl
 tensioner recess exist. Bore count/diameter per brace: two at Ø5.2, symmetric as modeled —
 record their axes and mouth faces when the clean sheet models the braces parametrically.
 
+## GT2 belt run & idler bosses (selection 2026-12-13)
+
+Richard selected bosses on the **X Drive Mount** and stated the mechanism: the selected features
+are **bosses for 10 mm GT2 idler pulleys**; a **10 mm GT2 belt runs along the back of the
+spindle mount and through those pulleys to a stepper motor**.
+
+Measured from the selection (mesh facets, not resolved cylinders):
+
+- Four planar facets on two orientations. Orientations A: normal (0.1726, −0.0227, 0.9847) —
+  **10.0° from +Z**; areas 14.80 and 12.82 mm². B: normal (0.1836, −0.0028, 0.9830) — **10.6°
+  from +Z**; areas 5.13 and 10.71 mm². The ~10° tilt matches the design's 10° web family — the
+  boss seats/reliefs are oriented to it.
+- One edge at (−32.590, −178.519, −51.369), inside the drive-mount bbox
+  (x −83.192…−23.242, y −208.661…−165.298, z −71.903…−10.687).
+- The X Drive Mount is a mesh import: these facets are tessellation patches, **not** the boss
+  cylinders. Boss axes, ODs and seat depths are deferred to the clean sheet, modeled from the
+  selected idler hardware (10 mm GT2 class); do not infer them from the facet normals.
+
+Constraint for the clean sheet — the belt loop is **one closed system**: stepper → idler bosses
+on the drive mount → belt run along the moving mount's back → back to the drive end. Three
+documented facts bind it:
+
+1. The run lives on the **mount back**, the same region where the brace cap heads protrude into
+   the swept band — belt channel and head clearances share one face; solve together.
+2. The mount **travels** (full rail length) while the drive mount is fixed, so the belt loop must
+   absorb the travel — that is the job of the take-up at the far end (the tensioner whose recess
+   in the mount the last selection described).
+3. The 10 mm-wide belt needs a guided channel or guard along the mount back across the whole
+   sweep, not just at the idlers.
+
+Verify in the clean sheet with the swept-solid test plus a belt-path check at both travel
+extremes (slack side vs tension side).
+
 ## Role in the design
 
 This is the machine-side interface record: the fixed hardware the moving spindle mount lives
