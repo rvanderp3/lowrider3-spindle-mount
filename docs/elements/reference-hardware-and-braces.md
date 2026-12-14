@@ -5,7 +5,7 @@
 - **Type:** body set — six mesh-imported reference bodies (2 brace occurrences, 2 XZ plates, X drive mount, X tensioner)
 - **Geometry / Measurements:** tables below; all values measured, none paraphrased
 - **Role in the design:** machine-side reference — where the real machine's end plates, drive and tensioner sit relative to the glide system; the spindle mount must fit and travel inside this envelope
-- **Render:** whole scene: ![reference hardware and braces around the glide system](../../assets/renders/reference-hardware-and-braces.png) · near-end brace cluster: ![brace and XZ plate at the near rail end](../../assets/renders/reference-brace-end.png)
+- **Render:** whole scene: ![reference hardware and braces around the glide system](../../assets/renders/reference-hardware-and-braces.png) · near-end brace cluster: ![brace and XZ plate at the near rail end](../../assets/renders/reference-brace-end.png) · recess target face and tensioner zone: ![plate end face facing the tensioner station](../../assets/renders/tensioner-recess-target.png)
 - **Clean-sheet notes:** see end
 
 ## What was measured
@@ -47,6 +47,38 @@ to the spindle mount design**; the model carries **two braces**, but a real buil
   is not solid collision — the mesh shapes may pocket or clear around the carriage — but this
   overlap region is exactly the constraint surface the clean sheet must resolve.
 
+## Tensioner recess intent (selection 2026-12-13)
+
+Richard selected the plate's **+Y end face** (`F3:link:514ac51dde9a1104`; plane y = −7.500,
+normal (0, 1, 0); remaining area 5,441.51 mm², perimeter 655.92 mm) and stated the intent:
+**the X tensioner should fit into a recess in the spindle mount, which maximizes X travel.**
+The selection marks the target face; a tensioner-sized recess is **not yet modeled**.
+
+Already on that face (related cuts, measured):
+
+- `Extrude3` — 20.00 mm pocket cut from this face (sketch 71, loop l6/l12/l10/l25/l24);
+  opening ≈ x −43.1…−28.8 × z −102.6…−55.2 (≈ 14.3 × 47.4).
+- `Extrude4` — on the pocket's side wall: 2 × Ø2.7 × 6.5 traps plus a Ø10 circle (sketch 73, on
+  a plane tilted 5.0°, y_dir (0.0872, 0, 0.9962)); trap centres world (−41.79, −14.80, −60.44)
+  and (−42.62, −14.80, −69.91); Ø10 centre (−42.20, −21.58, −65.18).
+
+Sizing facts for the recess:
+
+- Tensioner engagement section (from its bbox): **16.008 (x) × 31.799 (z)**, body 63.500 long
+  along y. The existing pocket (≈ 14.3 × 47.4) is narrower in x and taller in z than the
+  tensioner section — it cannot swallow it as modeled.
+- Travel arithmetic (bbox-level): the carriage's leading edge (plate face at y = −7.5 at t = 0)
+  meets the tensioner front face (+64.33) at travel **+71.83**; the geometric stop is the XZ
+  Left plate face at **+122.50**. A recess that swallows the tensioner's protrusion extends
+  forward travel by up to **≈ +50.7 mm** — that is what the recess buys.
+- Rearward, the drive-mount band (y −208.66…−165.30) already sits only ≈ 2.8 mm behind the
+  carriage's rear face at t = 0 (bbox-level): the back end of the travel window is a separate
+  question — clear or recess that side too, or accept the limit.
+
+Caveats: bbox-level arithmetic, not swept-solid clearance; recess profile and depth are TBD from
+the real tensioner geometry (its protrusion toward −y and mounting plane are unknown from the
+mesh placeholder).
+
 ## Role in the design
 
 This is the machine-side interface record: the fixed hardware the moving spindle mount lives
@@ -64,9 +96,12 @@ tensioner — is bounded by these placements, which is why Richard calls them cr
   cleared pockets or travel limits that stop short.
 - **Keep the rail-end datum:** 400 mm rail = XZ-plate face to XZ-plate face, flush butt contact,
   unless the redesign deliberately changes it.
-- **Preserve the drive-mount and tensioner stations** (y-bands and −x side offsets) as fixed
-  constraints; decide explicitly whether the mount routes around them (pockets/bypasses) or the
-  travel limits stop short of them.
+- **Tensioner: resolved as recess-in-mount** (Richard, 2026-12-13) — model the recess on the
+  plate's +Y end face, section ≥ 16.0 × 31.8, depth ≥ the tensioner's protrusion toward −y;
+  verify with the swept-solid test that the carriage clears the tensioner over full travel
+  (expected gain ≈ +50.7 mm forward versus face-to-face contact).
+- **Drive-mount station remains open:** route-around versus travel-limit decision pending; its
+  bbox band is only ≈ 2.8 mm behind the carriage rear face at t = 0.
 - The braces' z-extent (−122.721…+7.965) reaches above the top rail centreline and below the
   bottom rail centreline — they interact with both tubes; expect two cradles per brace, not one.
 
