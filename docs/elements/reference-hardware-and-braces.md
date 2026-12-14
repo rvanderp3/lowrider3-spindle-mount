@@ -176,6 +176,31 @@ end** = belt attachment rect on the tensioner front face (2.20 × 11.95), displa
 bolt pull; the run itself: stepper → idler bosses (drive mount) → along the mount back → through
 the pulleys.
 
+## Limit-switch target at the M3 bore (selection 2026-12-13)
+
+Selection: one face on the X Tensioner (`F67:mesh:…:face:1828`) — plane **y = +108.330**,
+normal (0, −1, 0); area 46.92 mm², outer perimeter 30.19 mm, **inner perimeter 10.046 mm ⇒
+bore Ø3.198 ≈ 3.2**: the selected face carries the **M3 / Ø3.2 bore** as its inner wire.
+Face anchor point (−33.63, +108.33, −57.89); bore axis parallel to Y. Depth / through-state /
+exact centre are mesh-unresolved — deferred to modeling.
+
+Stated by Richard: an **M3 screw** sits in that bore and the **limit switch actuates against
+that M3** — the screw is the striker for the switch's plunger/lever.
+
+Consequences recorded:
+
+- The switch body plus actuator stroke live inside the tensioner envelope: they consume the
+  **recess volume budget** (the recess must clear switch + actuator travel *and* the tensioner's
+  adjustment stroke).
+- Trip point depends on which member is fixed during travel versus adjustment — left open,
+  both readings consistent with what's modeled so far; resolve when the switch hardware is picked.
+- Fastener class extends: **M3 joins M5** (brace bores, tensioner hold-down bolt).
+- Geometry context: this face sits 44.00 mm behind the belt-attachment face (y 108.330 vs
+  64.330) on the same −Y-facing side — switch and belt attachments share a hemisphere of the
+  tensioner; keep their envelopes apart in the clean sheet.
+- Sweep test: the switch envelope joins the brace cap heads as another object inside the
+  carriage's swept band at the tensioner end.
+
 ## Role in the design
 
 This is the machine-side interface record: the fixed hardware the moving spindle mount lives
