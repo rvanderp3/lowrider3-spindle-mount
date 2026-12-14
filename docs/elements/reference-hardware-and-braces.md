@@ -145,6 +145,21 @@ documented facts bind it:
 Verify in the clean sheet with the swept-solid test plus a belt-path check at both travel
 extremes (slack side vs tension side).
 
+**Attachment end (selection 2026-12-13, on X Tensioner):** four line edges form a closed
+rectangular outline **2.20 × 11.95 mm** on the tensioner's front-face plane **y = +64.3297**
+(its bbox y-min, facing −y toward the approaching mount), centred ≈ (−29.34, +64.33, −45.47):
+this is where **the belt attaches for tensioning** — the belt end lands in this feature and the
+take-up acts along it. Two consequences recorded:
+
+- The same face is the one the carriage leading edge meets at travel **+71.83** (Tensioner
+  recess intent above): the recess must let the mount pass this face — belt included — while
+  leaving the attachment accessible for belt setup.
+- The tensioning actuation (screw, spring, which member is fixed during adjustment) is not
+  encoded in the mesh placeholder; deferred to the real hardware and the clean sheet.
+
+Loop order, now fully anchored: stepper → idler bosses (drive mount) → run along the mount
+back → belt attachment at the tensioner front face → back to the drive end via the pulleys.
+
 ## Role in the design
 
 This is the machine-side interface record: the fixed hardware the moving spindle mount lives
